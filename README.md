@@ -5,7 +5,7 @@
 | 주소 | 페이지 | 코드 |
 | --- | --- | --- |
 | `/` | 고등 과학 가상 실험실 포털 (React) | `src/App.jsx`, `src/main.tsx` |
-| `/chemical/` | K-Chem Lab 고등 화학 실험실 | `src/chemical/` |
+| `/K-chem/` | K-Chem Lab 고등 화학 실험실 | `src/chemical/` |
 
 ```bash
 npm install
