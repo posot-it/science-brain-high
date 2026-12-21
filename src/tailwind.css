@@ -1,0 +1,4 @@
+/* 예전에는 index.html에서 Tailwind CDN으로 불러왔습니다. CDN은 스타일을 맨 뒤에 붙였으므로 index.css 다음에 불러옵니다. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
