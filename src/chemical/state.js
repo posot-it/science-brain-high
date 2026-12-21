@@ -6,11 +6,6 @@ import { SafeStorage } from './storage.js';
 let appState = {
   theme: SafeStorage.get('kchem_theme_v2', 'light'),
   completedIds: SafeStorage.get('kchem_done_v2', []),
-  routes: SafeStorage.get('kchem_routes_v2', {
-    hub: '../K-science/index.html',
-    phys: '../K-Phys/index.html',
-    bio: '../K-Bio/index.html'
-  }),
   subjectFilter: 'all',
   searchQuery: '',
   activeSimId: null,

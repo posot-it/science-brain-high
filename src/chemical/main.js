@@ -20,11 +20,7 @@ import {
 import { setSimParam, toggleLimitingPlay } from './controls.js';
 import { renderLabVisual } from './visuals.js';
 import {
-  syncRoutesInputs,
-  openRoutesModal,
   closeSyllabusModal,
-  closeRoutesModal,
-  saveRoutesData,
   openSyllabusModal,
 } from './modals.js';
 
@@ -32,7 +28,6 @@ import {
 Object.assign(window, {
   goToHub,
   toggleTheme,
-  openRoutesModal,
   renderHubCards,
   resetHubFilters,
   togglePredictMode,
@@ -40,8 +35,6 @@ Object.assign(window, {
   resetActiveSim,
   toggleActiveSimDone,
   closeSyllabusModal,
-  closeRoutesModal,
-  saveRoutesData,
   openLab,
   toggleUnitDone,
   openSyllabusModal,
@@ -56,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateProgressHeader();
   updateSubjectTabStyles();
   renderHubCards();
-  syncRoutesInputs();
 
   const dSearch = document.getElementById('hub-search-desktop');
   const mSearch = document.getElementById('hub-search-mobile');

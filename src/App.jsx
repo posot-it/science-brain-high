@@ -2,10 +2,8 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search,
   ArrowUpRight,
-  SlidersHorizontal,
   Check,
   X,
-  FolderGit2,
   BookOpen,
   Layers,
   ChevronRight,
@@ -43,7 +41,6 @@ const SUBJECTS = [
       '중화 반응 이온 수 변화 & pH 적정',
       '르샤틀리에 평형 이동 & 화학 전지',
     ],
-    defaultRoute: '../K-Chem/index.html',
   },
   {
     id: 'physics',
@@ -68,7 +65,6 @@ const SUBJECTS = [
       '파동의 간섭·회절과 빛의 굴절',
       '전자기 유도 및 광전 효과 분석기',
     ],
-    defaultRoute: '../K-Physics/index.html',
   },
   {
     id: 'biology',
@@ -93,7 +89,6 @@ const SUBJECTS = [
       '체세포·감수 분열과 DNA 상대량',
       '멘델 유전 확률 및 가계도 분석기',
     ],
-    defaultRoute: '../K-Biology/index.html',
   },
 ];
 
@@ -416,39 +411,21 @@ function SubjectLineArt({ subjectId, accent }) {
 }
 
 const STORAGE_KEYS = {
-  ROUTES: 'kscience_portal_routes_v1',
   COMPLETED: 'kscience_completed_modules_v1',
-  OPEN_NEW_TAB: 'kscience_open_new_tab_v1',
 };
 
-const DEFAULT_ROUTES = {
-  mainHub: '../home/index.html',
-  chemistry: '../K-Chem/index.html',
-  physics: '../K-Physics/index.html',
-  biology: '../K-Biology/index.html',
+// 과목별 사이트 주소. 바꿀 때는 여기만 고치면 됩니다. (빈 값 = 준비 중)
+const ROUTES = {
+  mainHub: 'https://peak-of-mountain.vercel.app/',
+  chemistry: './K-chem/',
+  physics: '',
+  biology: '',
 };
+
+// true면 과목 사이트를 새 탭으로 엽니다.
+const OPEN_IN_NEW_TAB = false;
 
 export default function App() {
-  // 연결 경로 상태 (localStorage 연동)
-  const [routes, setRoutes] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.ROUTES);
-      return saved ? { ...DEFAULT_ROUTES, ...JSON.parse(saved) } : DEFAULT_ROUTES;
-    } catch {
-      return DEFAULT_ROUTES;
-    }
-  });
-
-  // 새 탭 열기 옵션
-  const [openInNewTab, setOpenInNewTab] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.OPEN_NEW_TAB);
-      return saved ? JSON.parse(saved) : false;
-    } catch {
-      return false;
-    }
-  });
-
   // 학습 완료 체크리스트
   const [completedIds, setCompletedIds] = useState(() => {
     try {
@@ -464,9 +441,7 @@ export default function App() {
   const [selectedCourseType, setSelectedCourseType] = useState('all'); // 'all' | '일반선택' | '진로선택'
   const [searchQuery, setSearchQuery] = useState('');
 
-  // 모달 & 드로어 상태
-  const [isRouteModalOpen, setIsRouteModalOpen] = useState(false);
-  const [draftRoutes, setDraftRoutes] = useState(routes);
+  // 드로어 상태
   const [activeModule, setActiveModule] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
 
@@ -474,22 +449,6 @@ export default function App() {
   const syllabusSectionRef = useRef(null);
 
   // localStorage 동기화
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.ROUTES, JSON.stringify(routes));
-    } catch {
-      // ignore storage errors
-    }
-  }, [routes]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.OPEN_NEW_TAB, JSON.stringify(openInNewTab));
-    } catch {
-      // ignore
-    }
-  }, [openInNewTab]);
-
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify(completedIds));
@@ -512,7 +471,6 @@ export default function App() {
         e.preventDefault();
         searchInputRef.current?.focus();
       } else if (e.key === 'Escape') {
-        setIsRouteModalOpen(false);
         setActiveModule(null);
       }
     };
@@ -533,20 +491,13 @@ export default function App() {
 
   // 과목 사이트 이동 처리
   const handleNavigateSubject = (subject) => {
-    const targetUrl = (routes[subject.id] || '').trim();
+    const targetUrl = ROUTES[subject.id];
     if (!targetUrl) {
-      triggerToast(
-        `${subject.name} 실험실의 연결 경로가 아직 비어 있습니다.`,
-        '경로 설정하기',
-        () => {
-          setDraftRoutes(routes);
-          setIsRouteModalOpen(true);
-        }
-      );
+      triggerToast(`${subject.name} 실험실은 아직 준비 중입니다.`);
       return;
     }
 
-    if (openInNewTab) {
+    if (OPEN_IN_NEW_TAB) {
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     } else {
       window.location.href = targetUrl;
@@ -602,7 +553,7 @@ export default function App() {
           {/* 좌측 브레드크럼 */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
             <a
-              href={routes.mainHub || '../home/index.html'}
+              href={ROUTES.mainHub}
               className="inline-flex items-center gap-2 text-[#4B5563] hover:text-[#111827] transition-colors font-medium truncate"
               title="메인 통합 허브로 돌아가기"
             >
@@ -620,7 +571,7 @@ export default function App() {
             </span>
           </nav>
 
-          {/* 우측 검색 트리거 & 연결 경로 설정 */}
+          {/* 우측 검색 트리거 */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -632,18 +583,6 @@ export default function App() {
               <kbd className="font-mono text-[10px] px-1.5 py-0.2 bg-white border border-[#D1D5DB] rounded text-[#6B7280]">
                 ⌘K
               </kbd>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setDraftRoutes(routes);
-                setIsRouteModalOpen(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-xs font-medium text-[#111827] shadow-2xs transition-colors"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#4B5563]" />
-              <span>연결 경로 설정</span>
             </button>
           </div>
         </div>
@@ -728,7 +667,6 @@ export default function App() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {SUBJECTS.map((subject) => {
-              const currentPath = routes[subject.id] || '';
               const subjectModules = CURRICULUM_MODULES.filter(
                 (m) => m.subjectId === subject.id
               );
@@ -825,23 +763,7 @@ export default function App() {
                   </div>
 
                   {/* 하단 액션 바 */}
-                  <div className="px-5 py-3.5 bg-[#FAFAFA] border-t border-[#E5E7EB] space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#6B7280]">
-                      <span className="truncate max-w-[210px]" title={currentPath || '경로 미지정'}>
-                        {currentPath || '경로 미지정'}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDraftRoutes(routes);
-                          setIsRouteModalOpen(true);
-                        }}
-                        className="text-[#4B5563] hover:text-[#111827] underline underline-offset-2 shrink-0"
-                      >
-                        경로 수정
-                      </button>
-                    </div>
-
+                  <div className="px-5 py-3.5 bg-[#FAFAFA] border-t border-[#E5E7EB]">
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -1104,7 +1026,7 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={routes.mainHub || '../home/index.html'}
+              href={ROUTES.mainHub}
               className="hover:text-[#111827] transition-colors"
             >
               통합 허브 메인
@@ -1249,122 +1171,6 @@ export default function App() {
           </div>
         );
       })()}
-
-      {/* 5. 연결 경로 설정 모달 */}
-      {isRouteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35 backdrop-blur-[1px]">
-          <div
-            className="fixed inset-0"
-            onClick={() => setIsRouteModalOpen(false)}
-            aria-hidden="true"
-          />
-          <div className="relative bg-white border border-[#E5E7EB] rounded-xl max-w-lg w-full shadow-xl overflow-hidden z-10">
-            <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <FolderGit2 className="w-4 h-4 text-[#111827]" />
-                <h3 className="text-sm font-bold text-[#111827]">
-                  과목별 사이트 연결 경로 설정
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsRouteModalOpen(false)}
-                className="text-[#6B7280] hover:text-[#111827] p-1"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4">
-              <p className="text-xs text-[#4B5563] leading-relaxed">
-                GitHub 저장소 내 상대 경로(예: <code className="font-mono bg-[#F3F4F6] px-1 py-0.5 rounded">../K-Chem/index.html</code>) 또는
-                별도 배포된 GitHub Pages·Vercel URL을 입력하면 브라우저에 저장됩니다.
-              </p>
-
-              <div className="space-y-3">
-                {[
-                  { key: 'chemistry', label: '화학 가상 실험실 경로', placeholder: '../K-Chem/index.html' },
-                  { key: 'physics', label: '물리학 가상 실험실 경로', placeholder: '../K-Physics/index.html' },
-                  { key: 'biology', label: '생명과학 가상 실험실 경로', placeholder: '../K-Biology/index.html' },
-                  { key: 'mainHub', label: '메인 통합 허브 돌아가기 경로', placeholder: '../home/index.html' },
-                ].map((field) => (
-                  <div key={field.key} className="space-y-1">
-                    <label className="block text-xs font-medium text-[#374151]">
-                      {field.label}
-                    </label>
-                    <input
-                      type="text"
-                      value={draftRoutes[field.key] || ''}
-                      onChange={(e) =>
-                        setDraftRoutes((prev) => ({ ...prev, [field.key]: e.target.value }))
-                      }
-                      placeholder={field.placeholder}
-                      className="w-full px-3 py-1.5 text-xs font-mono bg-[#F9FAFB] border border-[#D1D5DB] rounded-lg text-[#111827] focus:outline-none focus:bg-white focus:border-[#111827]"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {/* 새 탭 열기 옵션 */}
-              <div className="pt-2 border-t border-[#F3F4F6] flex items-center justify-between">
-                <div>
-                  <div className="text-xs font-medium text-[#111827]">새 탭에서 실험실 열기</div>
-                  <div className="text-[11px] text-[#6B7280]">
-                    개요 페이지를 유지한 채 과목 사이트를 새 탭으로 엽니다.
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={openInNewTab}
-                  onClick={() => setOpenInNewTab((prev) => !prev)}
-                  className={`w-9 h-5 rounded-full transition-colors p-0.5 ${
-                    openInNewTab ? 'bg-[#111827]' : 'bg-[#D1D5DB]'
-                  }`}
-                >
-                  <span
-                    className={`block w-4 h-4 rounded-full bg-white transition-transform ${
-                      openInNewTab ? 'translate-x-4' : 'translate-x-0'
-                    }`}
-                  />
-                </button>
-              </div>
-            </div>
-
-            <div className="px-5 py-3.5 bg-[#FAFAFA] border-t border-[#E5E7EB] flex items-center justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => setDraftRoutes(DEFAULT_ROUTES)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6]"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>기본 경로로 초기화</span>
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsRouteModalOpen(false)}
-                  className="px-3 py-1.5 rounded-lg border border-[#D1D5DB] bg-white text-xs font-medium text-[#374151] hover:bg-[#F3F4F6]"
-                >
-                  취소
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setRoutes(draftRoutes);
-                    setIsRouteModalOpen(false);
-                    triggerToast('연결 경로 설정이 저장되었습니다.');
-                  }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#111827] text-xs font-semibold text-white hover:bg-black"
-                >
-                  저장하기
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* 인라인 토스트 알림 */}
       {toastMessage && (
