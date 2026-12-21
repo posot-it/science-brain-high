@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Phys Lab · 2022 개정 고등 물리 가상 실험실</title>
+  <meta name="description" content="2022 개정 고등 물리 교육과정 단원별 인터랙티브 가상 실험실" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-Phys Lab · 고등 물리 가상 실험실" />
+  <meta property="og:description" content="2022 개정 고등 물리 교육과정 단원별 인터랙티브 가상 실험실" />
+  <meta property="og:url" content="https://peak-of-science-k-science.vercel.app/K-phys/" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== 상단 글래스모픽 헤더 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- 좌측 브랜드 로고 -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goToHub()">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-700 to-sky-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">K-Phys Lab</span>
+            <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+              K-science
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden md:block">2022 개정 교육과정 · 고등학교 물리 가상 실험실</p>
+        </div>
+      </div>
+
+      <!-- 우측: 학습 이수율 + 검색창 + 테마 토글 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 학습 이수율 인디케이터 -->
+        <div class="flex items-center gap-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5">
+          <div class="text-right">
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-none mb-1">학습 이수율</div>
+            <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 font-mono-num leading-none">
+              <span id="header-progress-pct">0%</span>
+              <span id="header-progress-cnt" class="text-[11px] font-normal text-slate-400">(0/7)</span>
+            </div>
+          </div>
+          <div class="w-14 sm:w-20 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 검색창 -->
+        <div class="relative hidden lg:block w-56">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="hub-search-desktop"
+            type="text"
+            placeholder="단원, 개념 검색 ( / )"
+            class="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-600"
+          />
+          <kbd class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono-num text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded px-1.5">/</kbd>
+        </div>
+
+        <!-- 라이트 / 다크 실험실 테마 토글 -->
+        <button
+          id="theme-toggle-btn"
+          onclick="toggleTheme()"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+          title="라이트/다크 실험실 테마 전환"
+        >
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">다크 모드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: 통합 실험실 허브 ==================== -->
+  <main id="view-hub" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <!-- 에디토리얼 히어로 배너 + 라이브 애니메이션 장치 그래픽 -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 mb-6 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-semibold text-indigo-800 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg">
+              2022 개정 교육과정
+            </span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+              힘과 운동 · 전기와 자기 · 빛과 양자까지 단원별 실험실
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2.5">
+            값을 바꾸며 직접 확인하는 고등 물리 가상 실험실
+          </h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            수레와 롤러코스터, 회로와 코일, 렌즈와 금속판을 직접 조작해 보세요. 숫자를 바꾸면 그림과 그래프가 바로 따라 움직입니다.
+            <strong class="text-indigo-700 dark:text-indigo-400">《물리학》</strong>, <strong class="text-sky-700 dark:text-sky-400">《역학과 에너지》</strong>, <strong class="text-amber-700 dark:text-amber-400">《전자기와 양자》</strong>를 한곳에서 다룹니다.
+          </p>
+        </div>
+
+        <!-- 우측 라이브 애니메이션 일러스트: 진자 -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="w-full max-w-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-2xl p-4 flex items-center justify-between gap-3">
+            <svg viewBox="0 0 110 95" class="w-24 h-20 shrink-0" fill="none">
+              <line x1="20" y1="10" x2="90" y2="10" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" />
+              <g>
+                <animateTransform attributeName="transform" type="rotate" values="-28 55 10;28 55 10;-28 55 10" dur="2.4s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" />
+                <line x1="55" y1="10" x2="55" y2="70" stroke="#3730A3" stroke-width="2" />
+                <circle cx="55" cy="74" r="8" fill="#3730A3" fill-opacity="0.85" />
+              </g>
+              <path d="M22 86 Q55 94 88 86" stroke="#0EA5E9" stroke-width="1.6" stroke-dasharray="3 3" />
+            </svg>
+            <div class="text-xs space-y-1.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">실시간 그림 &amp; 그래프</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                • 원클릭 교과서 프리셋<br/>
+                • 스스로 예측 가림막 모드<br/>
+                • 개념 확인 퀴즈 3문항
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 과목 필터 탭 + 상태 필터 + 모바일 검색 -->
+      <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="subject-filter-tabs" class="flex flex-wrap items-center gap-2">
+          <!-- JS로 동적 렌더링 -->
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 cursor-pointer bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5 rounded-xl">
+            <input id="only-ready-checkbox" type="checkbox" class="rounded text-indigo-700 focus:ring-0" onchange="renderHubCards()" />
+            <span>실험 가능 단원만 보기</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="mt-3 lg:hidden">
+        <input
+          id="hub-search-mobile"
+          type="text"
+          placeholder="단원명, 개념 검색 (예: 운동량, 전반사, 광전 효과)..."
+          class="w-full px-3.5 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-100"
+        />
+      </div>
+    </section>
+
+    <!-- 카드 그리드 -->
+    <section id="hub-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS로 동적 렌더링 -->
+    </section>
+
+    <!-- 검색 결과 없음 -->
+    <div id="hub-empty-state" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center">
+      <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-1">일치하는 단원이 없습니다.</p>
+      <p class="text-xs text-slate-500 mb-4">검색어를 지우거나 전체 단원 탭을 선택해 주세요.</p>
+      <button onclick="resetHubFilters()" class="px-4 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 rounded-xl">
+        필터 초기화
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: 인터랙티브 실험실 뷰 ==================== -->
+  <section id="view-lab" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- 상단 내비게이션 바 -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button
+          onclick="goToHub()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+        >
+          <span>← 전체 목록</span>
+        </button>
+        <span id="lab-subject-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg border">일반선택 《물리학》</span>
+        <h2 id="lab-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+          실험실
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- 스스로 예측 모드 토글 -->
+        <label class="inline-flex items-center gap-2 cursor-pointer bg-indigo-50/70 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 py-1.5 rounded-xl select-none">
+          <input id="predict-toggle" type="checkbox" class="sr-only peer" onchange="togglePredictMode()" />
+          <div class="w-8 h-4 bg-slate-300 dark:bg-slate-700 rounded-full peer peer-checked:bg-indigo-600 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+          <span class="text-xs font-semibold text-indigo-900 dark:text-indigo-200">스스로 예측 모드 (결과 가림막)</span>
+        </label>
+
+        <!-- 이전 / 다음 실험 이동 -->
+        <div class="inline-flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-white dark:bg-slate-800">
+          <button id="btn-prev-sim" onclick="stepReadySim(-1)" class="px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 border-r border-slate-200 dark:border-slate-700">
+            ← 이전
+          </button>
+          <button id="btn-next-sim" onclick="stepReadySim(1)" class="px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40">
+            다음 →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2단 실험실 본문 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- 좌측 (7칸): 실험 기구 & 입자 시각화 스테이지 -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-mono-num uppercase tracking-wider text-slate-400">INTERACTIVE PHYSICS VIEW</span>
+            <h3 id="lab-subtitle" class="text-sm font-bold text-slate-800 dark:text-slate-100">실시간 실험 장치와 그래프</h3>
+          </div>
+          <div id="lab-condition-pill" class="inline-flex items-center gap-1.5 text-[11px] font-mono-num font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+            <span id="lab-condition-text"></span>
+          </div>
+        </div>
+
+        <!-- 시각화 스테이지 (Canvas 또는 SVG) -->
+        <div id="lab-stage" class="w-full min-h-[370px] sm:min-h-[410px] bg-slate-50/80 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+          <!-- 동적 삽입 -->
+        </div>
+
+        <!-- 하단 핵심 수치 요약 바 (스스로 예측 모드 시 블러 적용) -->
+        <div id="lab-metrics-bar" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <!-- 동적 삽입 -->
+        </div>
+        <p id="predict-hint-msg" class="hidden mt-2 text-[11px] text-center text-indigo-600 dark:text-indigo-400 font-medium">
+          가림막이 켜져 있습니다. 그림을 보고 결과를 먼저 예측한 뒤, 가려진 카드를 클릭하거나 예측 모드를 꺼서 확인해 보세요!
+        </p>
+      </div>
+
+      <!-- 우측 (5칸): 원클릭 프리셋 + 변수 조작 + 3줄 원리 + 확인 퀴즈 -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- 1. 실험 조건 조절 & 원클릭 프리셋 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-700"></span>
+              <span>실험 조건 조절 및 프리셋</span>
+            </h3>
+            <button onclick="resetActiveSim()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline underline-offset-2">
+              기본값 초기화
+            </button>
+          </div>
+
+          <!-- 원클릭 교과서 프리셋 버튼 영역 -->
+          <div id="lab-presets-bar" class="flex flex-wrap gap-1.5 pb-3.5 mb-3.5 border-b border-slate-100 dark:border-slate-800">
+            <!-- 동적 삽입 -->
+          </div>
+
+          <!-- 변수 컨트롤러 영역 -->
+          <div id="lab-controls" class="space-y-4">
+            <!-- 동적 삽입 -->
+          </div>
+        </div>
+
+        <!-- 2. 핵심 원리 3줄 정리 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+              <span>핵심 원리 3줄 정리</span>
+            </h3>
+            <span class="text-[11px] text-slate-400">교과서 핵심 개념</span>
+          </div>
+          <ul id="lab-summary" class="space-y-2 text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
+            <!-- 동적 삽입 -->
+          </ul>
+        </div>
+
+        <!-- 3. 바로 확인 퀴즈 (3문항) & 이해 완료 체크 -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              <span>바로 확인 퀴즈 (3문항)</span>
+            </h3>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg">
+              <input id="lab-done-checkbox" type="checkbox" class="rounded text-indigo-700 focus:ring-0" onchange="toggleActiveSimDone()" />
+              <span>이해 완료 체크</span>
+            </label>
+          </div>
+          <div id="lab-quizzes" class="space-y-3.5">
+            <!-- 동적 삽입 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 푸터 ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div>K-Phys Lab · 2022 개정 고등학교 물리 가상 실험실</div>
+      <div class="font-mono-num">일반선택 《물리학》 · 진로선택 《역학과 에너지》 · 《전자기와 양자》</div>
+    </div>
+  </footer>
+
+  <!-- ==================== 메인 스크립트 ==================== -->
+  <script type="module" src="/src/physics/main.js"></script>
+</body>
+</html>

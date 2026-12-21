@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg } from './ui.js';
+import { choice, slider, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화학 Ⅱ-4. 물·용융 염화 나트륨의 전기 분해
 const F = 96500; // C/mol

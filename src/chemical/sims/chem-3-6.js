@@ -1,4 +1,4 @@
-import { choice, slider, toggle, note, stageSvg } from './ui.js';
+import { choice, slider, toggle, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화학 Ⅲ-6. 전자쌍 반발 이론(VSEPR)과 분자 구조
 const SHAPES = {

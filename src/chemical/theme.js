@@ -1,5 +1,5 @@
 import { READY_SIMS } from './data/curriculum.js';
-import { SafeStorage } from './storage.js';
+import { SafeStorage } from '../lab-kit/storage.js';
 import { appState } from './state.js';
 import { renderHubCards } from './hub.js';
 

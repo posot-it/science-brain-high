@@ -1,4 +1,4 @@
-import { choice, slider, toggle, note, stageSvg } from './ui.js';
+import { choice, slider, toggle, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화반세 Ⅱ-3. 화학 전지의 원리와 염다리 (다니엘 전지)
 const METALS = {

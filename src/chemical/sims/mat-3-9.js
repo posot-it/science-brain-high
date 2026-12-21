@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, axes, polyline } from './ui.js';
+import { choice, slider, note, stageSvg, axes, polyline } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅲ-9. 반응 속도식과 반감기 (0·1·2차 반응, A → 생성물)
 function conc(order, k, a0, t) {

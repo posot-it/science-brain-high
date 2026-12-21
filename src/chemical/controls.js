@@ -2,12 +2,21 @@ import { GAS_TABLE, BOHR_20, PH_SOLUTIONS, REDOX_METALS, REDOX_SOLS } from './da
 import { appState } from './state.js';
 import { renderLabVisual } from './visuals.js';
 import { SIM_BY_ID } from './sims/index.js';
+import { syncSliderLabel } from '../lab-kit/ui.js';
 
 // ---------------------------------------------------------
 // 9. 컨트롤 패널 렌더링 (7종)
 // ---------------------------------------------------------
-function setSimParam(simId, key, val) {
+// src: sims/ 단원의 슬라이더는 자기 자신(this)을 넘깁니다.
+function setSimParam(simId, key, val, src) {
   appState.params[simId][key] = val;
+  // 슬라이더를 끄는 중에 컨트롤을 다시 그리면 손잡이를 놓치므로, 숫자만 바꾸고 손을 떼면 다시 그립니다.
+  if (src?.type === 'range' && SIM_BY_ID[simId]) {
+    syncSliderLabel(src, SIM_BY_ID[simId].controls(appState.params[simId]));
+    src.onchange = () => renderLabControls(simId);
+    renderLabVisual(simId, false);
+    return;
+  }
   renderLabControls(simId);
   renderLabVisual(simId, false);
 }

@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, seeded } from './ui.js';
+import { choice, slider, note, stageSvg, seeded } from '../../lab-kit/ui.js';
 
 // 화학 Ⅳ-8. 농도·압력·온도와 평형 이동 (르샤틀리에 원리)
 // 2NO₂(g, 적갈색) ⇌ N₂O₄(g, 무색)   ΔH = −57 kJ (정반응 발열)

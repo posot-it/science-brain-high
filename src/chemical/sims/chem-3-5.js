@@ -1,4 +1,4 @@
-import { choice, slider, toggle, note, stageSvg } from './ui.js';
+import { choice, slider, toggle, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화학 Ⅲ-5. 전기 음성도와 쌍극자 모멘트 벡터 합
 // 결합 쌍극자 화살표는 전기 음성도가 큰 원자(δ−) 쪽을 향하게 그립니다.

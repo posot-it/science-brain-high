@@ -1,5 +1,5 @@
 import { READY_SIMS } from './data/curriculum.js';
-import { AnimationManager } from './animation.js';
+import { AnimationManager } from '../lab-kit/animation.js';
 import { appState } from './state.js';
 import { renderHubCards, getSubjectBadgeClass } from './hub.js';
 import { renderLabControls } from './controls.js';

@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg } from './ui.js';
+import { choice, slider, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화반세 Ⅰ-2. 산화수 규칙과 산화·환원 반응식 균형 맞추기
 // 산화수 계산: 규칙으로 정해지는 원소를 먼저 채우고, 남은 한 원소는 전체 전하에서 역산합니다.

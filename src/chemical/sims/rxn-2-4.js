@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, seeded } from './ui.js';
+import { choice, slider, note, stageSvg, seeded } from '../../lab-kit/ui.js';
 
 // 화반세 Ⅱ-4. 수용액의 전기 분해
 // (−)극: 이온화 경향이 작은 금속 이온(Cu²⁺)은 환원되고, 큰 금속 이온(Na⁺)이면 물이 대신 환원

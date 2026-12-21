@@ -1,4 +1,4 @@
-import { SafeStorage } from './storage.js';
+import { SafeStorage } from '../lab-kit/storage.js';
 import { SIM_MODULES } from './sims/index.js';
 
 // ---------------------------------------------------------

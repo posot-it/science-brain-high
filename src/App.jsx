@@ -50,8 +50,8 @@ const SUBJECTS = [
     accent: '#3730A3', // Deep Indigo
     accentLight: '#EEF2FF',
     accentBorder: '#C7D2FE',
-    badgeText: '제작 중 · 역학 엔진',
-    badgeType: 'building',
+    badgeText: '운영 중 · 22단원',
+    badgeType: 'active',
     courses: [
       { type: '일반선택', title: '물리학' },
       { type: '진로선택', title: '역학과 에너지' },
@@ -155,7 +155,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅲ. 화학 변화의 자발성',
     title: '엔탈피(ΔH) 도표 & 헤스 법칙 경로 합산기',
     tags: ['반응 엔탈피', '결합 에너지', '발열·흡열'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '열화학 반응식의 배수 및 역반응 조작을 통해 목표 반응의 엔탈피 변화를 상태 함수 관점에서 도출한다.',
     controls: ['단계별 반응식 뒤집기·계수 곱셈', '에너지 준위 다이어그램 자동 작도'],
@@ -168,7 +168,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅱ. 전기 화학과 이용',
     title: '화학 전지(다니엘 전지) & 염다리 이온 이동',
     tags: ['산화·환원', '금속 반응성', '염다리'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '두 금속 전극의 이온화 경향 차이에 따른 전자 이동 방향과 염다리 속 양이온·음이온의 전하 균형 유지를 관찰한다.',
     controls: ['전극 금속 조합 선택 (Zn, Cu, Ag, Mg)', '미시적 전자·이온 이동 확대 뷰'],
@@ -183,7 +183,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅰ. 힘과 에너지',
     title: '역학적 에너지 보존 롤러코스터 트랙',
     tags: ['퍼텐셜 에너지', '운동 에너지', '마찰 열손실'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '트랙의 높이와 마찰 계수를 변화시키며 위치 에너지와 운동 에너지의 전환 및 역학적 에너지 보존 조건을 검증한다.',
     controls: ['트랙 곡률·높이 드래그', '마찰 계수(μ) 토글', '실시간 막대·선 그래프'],
@@ -196,7 +196,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅰ. 힘과 에너지',
     title: '자유 낙하와 수평으로 던진 물체 다중 섬광 뷰어',
     tags: ['등가속도 운동', '운동의 독립성', '포물선'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '수평 방향 등속 직선 운동과 연직 방향 자유 낙하 운동을 분해하여 동시 낙하 원리를 시각적으로 증명한다.',
     controls: ['초기 수평 속도(v₀) 조절', '다중 섬광 잔상 간격 설정', '속도 벡터 성분 분해'],
@@ -209,7 +209,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅲ. 파동과 정보 통신',
     title: '빛의 굴절·전반사와 볼록렌즈 상 작도',
     tags: ['스넬 법칙', '임계각', '광섬유'],
-    status: 'planned',
+    status: 'completed',
     objective:
       '매질의 굴절률 차이에 따른 입사각·굴절각 변화와 임계각 이상에서의 전반사 조건을 광선 추적으로 확인한다.',
     controls: ['매질 선택 (공기, 물, 유리, 다이아몬드)', '입사각 프로트랙터 조절'],
@@ -222,7 +222,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅱ. 행성의 운동',
     title: '케플러 법칙 & 타원 궤도 면적 속도 일정',
     tags: ['타원 궤도', '이심률', '중력장'],
-    status: 'planned',
+    status: 'completed',
     objective:
       '행성의 이심률을 조절하며 근일점과 원일점에서의 공전 속력 변화 및 동일 시간 동안 쓸고 지나가는 면적을 비교한다.',
     controls: ['궤도 이심률(e) 슬라이더', '동일 시간 간격 부채꼴 면적 표시'],
@@ -235,7 +235,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅱ. 물질의 이중성',
     title: '광전 효과 실험실 & 한계 진동수 측정기',
     tags: ['일함수', '정지 전압', '광양자설'],
-    status: 'planned',
+    status: 'completed',
     objective:
       '빛의 진동수와 세기를 독립적으로 조절하여 광전자 방출 여부와 최대 운동 에너지가 진동수에 비례함을 확인한다.',
     controls: ['금속판 재질(일함수) 선택', '파장(nm)·빛의 세기 조절', '역전압(정지 전압) 인가'],
@@ -418,7 +418,7 @@ const STORAGE_KEYS = {
 const ROUTES = {
   mainHub: 'https://peak-of-mountain.vercel.app/',
   chemistry: './K-chem/',
-  physics: '',
+  physics: './K-phys/',
   biology: '',
 };
 
@@ -627,12 +627,12 @@ export default function App() {
                 <div className="text-sm font-semibold text-[#111827] mt-1 flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 text-[#0F766E]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E]" />
-                    화학 운영
+                    화학·물리 운영
                   </span>
                   <span className="text-[#D1D5DB]">/</span>
-                  <span className="inline-flex items-center gap-1 text-[#3730A3]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#3730A3]" />
-                    물리·생명 제작
+                  <span className="inline-flex items-center gap-1 text-[#15803D]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
+                    생명 제작
                   </span>
                 </div>
               </div>

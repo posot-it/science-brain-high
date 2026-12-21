@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, axes, polyline } from './ui.js';
+import { choice, slider, note, stageSvg, axes, polyline } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅲ-8. 활성화 에너지(Ea)와 촉매
 // 분자 운동 에너지 분포: f(E) ∝ √E · exp(−E/RT)  (E: kJ/mol, 그림을 위해 낮은 Ea 사용)

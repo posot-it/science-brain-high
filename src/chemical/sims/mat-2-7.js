@@ -1,4 +1,4 @@
-import { slider, note, stageSvg, axes, polyline } from './ui.js';
+import { slider, note, stageSvg, axes, polyline } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅱ-7. 엔트로피(ΔS)와 깁스 자유 에너지(ΔG = ΔH − TΔS)
 function kind(dh, ds) {

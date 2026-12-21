@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, seeded } from './ui.js';
+import { choice, slider, note, stageSvg, seeded } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅰ-5. 묽은 용액의 총괄성 (증기 압력 내림 · 끓는점 오름 · 어는점 내림 · 삼투압)
 const KB = 0.52, KF = 1.86, P0 = 23.8; // 물: ℃·kg/mol, mmHg(25 ℃)

@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg } from './ui.js';
+import { choice, slider, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화반세 Ⅲ-6. 탄소 화합물의 작용기와 구조 이성질체
 const PREFIX = ['메테인', '에테인', '프로페인', '뷰테인'];

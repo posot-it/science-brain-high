@@ -3,7 +3,7 @@ export default {
   // 원래 페이지의 tailwind.config 내용을 그대로 옮기고 content만 더했습니다.
   content: {
     relative: true,
-    files: ['../../K-chem/index.html', './**/*.js'],
+    files: ['../../K-chem/index.html', './**/*.js', '../lab-kit/**/*.js'],
   },
   darkMode: 'class',
   theme: {

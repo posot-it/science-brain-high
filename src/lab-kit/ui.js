@@ -1,9 +1,9 @@
 // ---------------------------------------------------------
-// 새 단원(sims/*.js)이 함께 쓰는 컨트롤·지표 조각
-// 기존 7개 단원과 같은 모양(Tailwind 클래스)으로 그립니다.
+// 실험실 단원 모듈(chemical/sims, physics/sims)이 함께 쓰는 컨트롤·지표 조각
+// Tailwind 기본 색만 써서 화학·물리 페이지 어디서나 같은 모양이 나옵니다.
 // ---------------------------------------------------------
 
-const ON = 'border-chemteal bg-teal-50 dark:bg-teal-950 text-chemteal dark:text-teal-300';
+const ON = 'border-teal-700 bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300';
 const OFF = 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
 const COLS = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' };
 
@@ -31,10 +31,22 @@ function slider(simId, key, label, { min, max, step, value, unit = '', fmt }) {
     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-1.5">
       <div class="flex justify-between text-xs">
         <span class="font-semibold text-slate-700 dark:text-slate-300">${label}</span>
-        <span class="font-mono-num font-bold text-chemteal dark:text-teal-300">${shown}${unit ? ` ${unit}` : ''}</span>
+        <span class="font-mono-num font-bold text-teal-700 dark:text-teal-300">${shown}${unit ? ` ${unit}` : ''}</span>
       </div>
-      <input type="range" min="${min}" max="${max}" step="${step}" value="${value}" oninput="setSimParam('${simId}','${key}',Number(this.value))" />
+      <input type="range" min="${min}" max="${max}" step="${step}" value="${value}" oninput="setSimParam('${simId}','${key}',Number(this.value),this)" />
     </div>`;
+}
+
+// 끄는 중인 슬라이더 옆 숫자만 새 컨트롤 HTML(freshHtml)의 같은 슬라이더 값으로 바꿉니다.
+function syncSliderLabel(input, freshHtml) {
+  const box = input.closest('#lab-controls');
+  if (!box) return;
+  const idx = [...box.querySelectorAll('input[type=range]')].indexOf(input);
+  const tmp = document.createElement('div');
+  tmp.innerHTML = freshHtml;
+  const fresh = tmp.querySelectorAll('input[type=range]')[idx]?.parentElement.querySelector('.font-mono-num');
+  const shown = input.parentElement.querySelector('.font-mono-num');
+  if (fresh && shown) shown.textContent = fresh.textContent;
 }
 
 // 켜고 끄는 스위치
@@ -56,9 +68,9 @@ function note(html, tone = 'slate') {
 }
 
 const METRIC_COLORS = {
-  teal: 'text-chemteal',
-  indigo: 'text-matterindigo',
-  rose: 'text-reactrose',
+  teal: 'text-teal-700 dark:text-teal-300',
+  indigo: 'text-indigo-700 dark:text-indigo-300',
+  rose: 'text-pink-700 dark:text-pink-300',
   dark: 'text-slate-900 dark:text-white',
   amber: 'text-amber-700 dark:text-amber-300',
 };
@@ -99,6 +111,7 @@ function seeded(i) {
 export {
   choice,
   slider,
+  syncSliderLabel,
   toggle,
   note,
   metricCards,

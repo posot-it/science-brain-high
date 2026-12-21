@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, seeded } from './ui.js';
+import { choice, slider, note, stageSvg, seeded } from '../../lab-kit/ui.js';
 
 // 화반세 Ⅱ-5. 철의 부식 조건과 음극화 보호
 const ENV = {

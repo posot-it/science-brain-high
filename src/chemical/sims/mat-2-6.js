@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg } from './ui.js';
+import { choice, slider, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅱ-6. 반응 엔탈피(ΔH)와 헤스 법칙
 const SYSTEMS = {

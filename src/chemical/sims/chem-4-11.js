@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg } from './ui.js';
+import { choice, slider, note, stageSvg } from '../../lab-kit/ui.js';
 
 // 화학 Ⅳ-11. 몰농도(M)와 표준 용액 제조
 const SOLUTES = {

@@ -1,4 +1,4 @@
-import { slider, toggle, note, stageSvg, axes, polyline, seeded } from './ui.js';
+import { slider, toggle, note, stageSvg, axes, polyline, seeded } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅰ-4. 물의 수소 결합과 얼음의 육각 결정 구조
 function density(tC) {

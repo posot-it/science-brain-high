@@ -1,4 +1,4 @@
-import { choice, slider, toggle, note, stageSvg, seeded } from './ui.js';
+import { choice, slider, toggle, note, stageSvg, seeded } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅰ-2. 혼합 기체와 돌턴의 부분 압력 법칙 (온도 일정)
 function calc(p) {

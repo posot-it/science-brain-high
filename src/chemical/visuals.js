@@ -1,10 +1,10 @@
 import { GAS_TABLE, BOHR_20, PH_SOLUTIONS, REDOX_METALS, REDOX_SOLS } from './data/simConstants.js';
-import { AnimationManager, setupHiDPICanvas } from './animation.js';
+import { AnimationManager, setupHiDPICanvas } from '../lab-kit/animation.js';
 import { appState } from './state.js';
 import { applyPredictMaskToMetrics } from './lab.js';
 import { renderLabControls } from './controls.js';
 import { SIM_BY_ID } from './sims/index.js';
-import { metricCards as metricCardsHtml } from './sims/ui.js';
+import { metricCards as metricCardsHtml } from '../lab-kit/ui.js';
 
 // ---------------------------------------------------------
 // 10. 7종 시뮬레이션 시각화 스테이지 & 애니메이션 엔진

@@ -1,4 +1,4 @@
-import { slider, toggle, note, stageSvg, axes, polyline } from './ui.js';
+import { slider, toggle, note, stageSvg, axes, polyline } from '../../lab-kit/ui.js';
 
 // 물·에 Ⅰ-3. 분자 간 상호 작용과 증기 압력·끓는점
 // 클라우지우스-클라페이롱 식으로 근사: P(T) = exp(−ΔH/R × (1/T − 1/Tb)) atm

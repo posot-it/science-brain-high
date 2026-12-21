@@ -1,4 +1,4 @@
-import { choice, slider, note, stageSvg, axes, polyline, seeded } from './ui.js';
+import { choice, slider, note, stageSvg, axes, polyline, seeded } from '../../lab-kit/ui.js';
 
 // 화학 Ⅳ-7. 가역 반응과 동적 평형 (밀폐 용기 속 물의 증발·응축)
 // 증발 속도는 온도로만 정해지고, 응축 속도는 수증기 분자 수에 비례한다고 단순화합니다.
