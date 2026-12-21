@@ -1,6 +1,7 @@
 import { GAS_TABLE, BOHR_20, PH_SOLUTIONS, REDOX_METALS, REDOX_SOLS } from './data/simConstants.js';
 import { appState } from './state.js';
 import { renderLabVisual } from './visuals.js';
+import { SIM_BY_ID } from './sims/index.js';
 
 // ---------------------------------------------------------
 // 9. 컨트롤 패널 렌더링 (7종)
@@ -14,6 +15,12 @@ function setSimParam(simId, key, val) {
 function renderLabControls(simId) {
   const box = document.getElementById('lab-controls');
   const p = appState.params[simId];
+
+  // sims/ 폴더의 새 단원
+  if (SIM_BY_ID[simId]) {
+    box.innerHTML = SIM_BY_ID[simId].controls(p);
+    return;
+  }
 
   if (simId === 'mol-gas') {
     const isMass = p.inputMode === 'mass';

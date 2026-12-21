@@ -1,5 +1,7 @@
+import { SIM_BY_ID } from '../sims/index.js';
+
 // ---------------------------------------------------------
-// 3. 교육과정 전체 데이터 (7종 완전 구현 + 19종 준비 중 로드맵)
+// 3. 교육과정 전체 데이터 (처음 7종 + sims/ 폴더의 새 단원)
 // ---------------------------------------------------------
 const CURRICULUM_UNITS = [
   // === 일반선택 《화학》 ===
@@ -416,6 +418,23 @@ const CURRICULUM_UNITS = [
     plan: '작용기 블록 조립기와 에스터화 반응(아스피린 합성) 구조 뷰어를 구현 예정입니다.'
   }
 ];
+
+// sims/ 폴더에 모듈이 있는 단원은 '준비 중'에서 '실험 가능'으로 바꾸고 모듈의 설명·퀴즈를 붙입니다.
+CURRICULUM_UNITS.forEach((u, i) => {
+  const mod = SIM_BY_ID[u.id];
+  if (!mod) return;
+  const m = mod.meta;
+  CURRICULUM_UNITS[i] = {
+    ...u,
+    status: 'ready',
+    tags: m.tags,
+    subtitle: m.subtitle,
+    summary: m.summary,
+    quizzes: m.quizzes,
+    svgPreview: m.svgPreview,
+    presets: m.presets.map((pr) => ({ label: pr.label, apply: (p) => Object.assign(p, pr.values) })),
+  };
+});
 
 const READY_SIMS = CURRICULUM_UNITS.filter(u => u.status === 'ready');
 

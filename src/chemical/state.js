@@ -1,4 +1,5 @@
 import { SafeStorage } from './storage.js';
+import { SIM_MODULES } from './sims/index.js';
 
 // ---------------------------------------------------------
 // 4. 전역 상태 관리
@@ -20,7 +21,9 @@ let appState = {
     'acid-base-indicator': { solKey: 'hcl', dilution: 1, activeInd: 'btb' },
     'neutralization': { naohVol: 0 },
     'gas-laws': { pressure: 1.0, tempK: 300, moles: 1.0 },
-    'redox-metal': { metal: 'Zn', sol: 'CuSO4', progress: 100 }
+    'redox-metal': { metal: 'Zn', sol: 'CuSO4', progress: 100 },
+    // sims/ 폴더의 새 단원 기본값
+    ...Object.fromEntries(SIM_MODULES.map((m) => [m.id, { ...m.defaults }])),
   }
 };
 

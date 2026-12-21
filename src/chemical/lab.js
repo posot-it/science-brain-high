@@ -4,6 +4,7 @@ import { appState } from './state.js';
 import { renderHubCards, getSubjectBadgeClass } from './hub.js';
 import { renderLabControls } from './controls.js';
 import { renderLabVisual } from './visuals.js';
+import { SIM_BY_ID } from './sims/index.js';
 
 // ---------------------------------------------------------
 // 7. 실험실 (VIEW 2) 전환 및 공통 제어
@@ -90,7 +91,7 @@ function resetActiveSim() {
     'gas-laws': { pressure: 1.0, tempK: 300, moles: 1.0 },
     'redox-metal': { metal: 'Zn', sol: 'CuSO4', progress: 100 }
   };
-  appState.params[id] = { ...defaults[id] };
+  appState.params[id] = { ...(defaults[id] || SIM_BY_ID[id]?.defaults) };
   renderLabControls(id);
   renderLabVisual(id, true);
 }

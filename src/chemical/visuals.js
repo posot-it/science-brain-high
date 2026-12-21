@@ -3,6 +3,8 @@ import { AnimationManager, setupHiDPICanvas } from './animation.js';
 import { appState } from './state.js';
 import { applyPredictMaskToMetrics } from './lab.js';
 import { renderLabControls } from './controls.js';
+import { SIM_BY_ID } from './sims/index.js';
+import { metricCards as metricCardsHtml } from './sims/ui.js';
 
 // ---------------------------------------------------------
 // 10. 7종 시뮬레이션 시각화 스테이지 & 애니메이션 엔진
@@ -12,6 +14,12 @@ function renderLabVisual(simId, resetParticles) {
   const metrics = document.getElementById('lab-metrics-bar');
   const condText = document.getElementById('lab-condition-text');
   const p = appState.params[simId];
+
+  // sims/ 폴더의 새 단원: SVG 무대 + 지표 4개
+  if (SIM_BY_ID[simId]) {
+    renderModuleSim(SIM_BY_ID[simId], p, stage, metrics, condText);
+    return;
+  }
 
   // === 1. 몰(mol)과 기체 부피·밀도 저울 ===
   if (simId === 'mol-gas') {
@@ -851,6 +859,31 @@ function renderLabVisual(simId, resetParticles) {
           </div>
         `;
     applyPredictMaskToMetrics();
+  }
+}
+
+// 새 단원 모듈을 그립니다. animated 모듈은 1초에 약 20번 다시 그립니다.
+function renderModuleSim(mod, p, stage, metrics, condText) {
+  AnimationManager.stop();
+  const draw = (t) => {
+    const out = mod.render(p, t);
+    condText.textContent = out.cond;
+    stage.innerHTML = `<div class="w-full flex items-center justify-center">${out.svg}</div>`;
+    return out;
+  };
+  const out = draw(0);
+  metrics.innerHTML = metricCardsHtml(out.metrics);
+  applyPredictMaskToMetrics();
+  if (mod.animated) {
+    let acc = 0;
+    let time = 0;
+    AnimationManager.start(mod.id, (dt) => {
+      acc += dt;
+      time += dt;
+      if (acc < 0.05) return;
+      acc = 0;
+      draw(time);
+    });
   }
 }
 
