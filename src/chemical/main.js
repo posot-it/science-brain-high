@@ -50,6 +50,10 @@ document.addEventListener('DOMContentLoaded', () => {
   updateSubjectTabStyles();
   renderHubCards();
 
+  // 포털에서 주소 뒤에 #단원id를 붙여 오면 그 단원을 바로 엽니다.
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  if (fromHash) openLab(fromHash);
+
   const dSearch = document.getElementById('hub-search-desktop');
   const mSearch = document.getElementById('hub-search-mobile');
   [dSearch, mSearch].forEach(inp => {
