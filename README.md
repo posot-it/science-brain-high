@@ -1,6 +1,6 @@
 # K-Science · 고등 과학 가상 실험실
 
-이 폴더는 저장소 루트와 따로 배포되는 Vite 프로젝트입니다. Vercel 프로젝트의 Root Directory가 `K-science`입니다.
+이 저장소(science-brain-high)는 Vite 멀티 페이지 프로젝트입니다. Vercel 프로젝트 `peak-of-science-k-science`가 저장소 루트(Root Directory 비움)를 배포합니다.
 
 | 주소 | 페이지 | 코드 |
 | --- | --- | --- |
