@@ -74,7 +74,7 @@ const SUBJECTS = [
     accent: '#15803D', // Forest Emerald
     accentLight: '#F0FDF4',
     accentBorder: '#BBF7D0',
-    badgeText: '운영 중 · 11단원',
+    badgeText: '운영 중 · 18단원',
     badgeType: 'active',
     courses: [
       { type: '일반선택', title: '생명과학' },
@@ -250,7 +250,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅱ. 항상성과 몸의 조절',
     title: '뉴런의 흥분 전도와 이온 통로 막전위 그래프',
     tags: ['탈분극·재분극', 'Na⁺/K⁺ 펌프', '도약전도'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '자극 지점으로부터 거리에 따른 막전위 변화(-70 → +30 mV)와 나트륨·칼륨 통로의 개폐 시점을 동기화하여 분석한다.',
     controls: ['자극 세기 및 위치 선택', '막 투과도 그래프 오버레이', '유수·무수 신경 비교'],
@@ -263,7 +263,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅲ. 유전과 진화',
     title: '체세포 분열·감수 분열 염색체 및 DNA 상대량',
     tags: ['상동 염색체', '염색분체', '핵상 변화'],
-    status: 'in_progress',
+    status: 'completed',
     objective:
       '세포 주기의 각 단계별 염색체 거동과 핵상(2n → n), 세포 1개당 DNA 상대량 그래프의 변화를 연동하여 이해한다.',
     controls: ['분열 단계 타임라인 스크러버', '상동 염색체 대립유전자 표시 토글'],
@@ -632,7 +632,7 @@ export default function App() {
                   <span className="text-[#D1D5DB]">/</span>
                   <span className="inline-flex items-center gap-1 text-[#15803D]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-                    생명 11단원 운영
+                    생명 18단원 운영
                   </span>
                 </div>
               </div>
