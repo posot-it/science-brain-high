@@ -7,6 +7,7 @@
 | `/` | 고등 과학 가상 실험실 포털 (React) | `src/App.jsx`, `src/main.tsx` |
 | `/K-chem/` | K-Chem Lab 고등 화학 실험실 | `src/chemical/` |
 | `/K-phys/` | K-Phys Lab 고등 물리 실험실 | `src/physics/` |
+| `/K-bio/` | K-Bio Lab 고등 생명과학 실험실 | `src/biology/` |
 
 ```bash
 npm install
@@ -15,10 +16,10 @@ npm run build    # dist/ 에 정적 파일 생성
 npm run lint     # oxlint
 ```
 
-- Tailwind는 CDN 대신 npm Tailwind v3를 씁니다. 포털은 `tailwind.config.js`, 화학·물리 실험실은 각 폴더의 `tailwind.config.js`(`styles.css`에서 `@config`로 지정)를 씁니다.
+- Tailwind는 CDN 대신 npm Tailwind v3를 씁니다. 포털은 `tailwind.config.js`, 화학·물리·생명 실험실은 각 폴더의 `tailwind.config.js`(`styles.css`에서 `@config`로 지정)를 씁니다.
 - 화학 실험실 HTML의 `onclick`에서 부르는 함수는 `src/chemical/main.js`에서 `window`에 연결합니다.
-- `src/lab-kit/`: 두 실험실이 함께 쓰는 조각 (`ui.js` 버튼·슬라이더·카드, `animation.js`, `storage.js`, `app.js` 단원 모듈만으로 도는 실험실 앱).
-- 단원 하나 = 파일 하나: 화학은 `src/chemical/sims/`, 물리는 `src/physics/sims/`. 물리 단원을 더하려면 `src/physics/sims/`에 모듈을 만들어 `sims/index.js`에 넣고 `src/physics/curriculum.js`에 단원 정보를 적습니다.
+- `src/lab-kit/`: 실험실들이 함께 쓰는 조각 (`ui.js` 버튼·슬라이더·카드, `animation.js`, `storage.js`, `app.js` 단원 모듈만으로 도는 실험실 앱).
+- 단원 하나 = 파일 하나: 화학은 `src/chemical/sims/`, 물리는 `src/physics/sims/`, 생명은 `src/biology/sims/`. 물리·생명 단원을 더하려면 `src/physics/sims/`에 모듈을 만들어 `sims/index.js`에 넣고 같은 폴더 위의 `curriculum.js`에 단원 정보를 적습니다. 모듈이 없는 단원은 허브에 '준비 중' 카드로 보입니다.
 
 ---
 

@@ -74,8 +74,8 @@ const SUBJECTS = [
     accent: '#15803D', // Forest Emerald
     accentLight: '#F0FDF4',
     accentBorder: '#BBF7D0',
-    badgeText: '제작 중 · 단계 시뮬',
-    badgeType: 'building',
+    badgeText: '운영 중 · 11단원',
+    badgeType: 'active',
     courses: [
       { type: '일반선택', title: '생명과학' },
       { type: '진로선택', title: '세포와 물질대사' },
@@ -276,7 +276,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅱ. 세포 호흡과 광합성',
     title: '미토콘드리아 세포 호흡 & ATP 생성 수지 분석',
     tags: ['해당과정', 'TCA 회로', '산화적 인산화'],
-    status: 'planned',
+    status: 'completed',
     objective:
       '포도당 1분자가 분해되는 과정별 NADH, FADH₂ 생성량과 전자전달계 수소 이온 기울기에 의한 ATP 합성을 추적한다.',
     controls: ['단계별(세포질·기질·내막) 확대 뷰', '산소 유무(유산소/발효) 전환'],
@@ -289,7 +289,7 @@ const CURRICULUM_MODULES = [
     unit: 'Ⅰ. 유전자의 발현과 조절',
     title: '전사·번역 코돈 해독기 & 오페론 유전자 발현',
     tags: ['mRNA 코돈', 'tRNA 안티코돈', '젖당 오페론'],
-    status: 'planned',
+    status: 'completed',
     objective:
       'DNA 주형 가닥의 염기 서열 변이(치환·결실)가 아미노산 서열에 미치는 영향을 코돈표를 통해 실시간으로 검증한다.',
     controls: ['염기 서열 직접 편집기', '젖당·포도당 농도별 오페론 조절 스위치'],
@@ -419,7 +419,7 @@ const ROUTES = {
   mainHub: 'https://peak-of-mountain.vercel.app/',
   chemistry: './K-chem/',
   physics: './K-phys/',
-  biology: '',
+  biology: './K-bio/',
 };
 
 // true면 과목 사이트를 새 탭으로 엽니다.
@@ -632,7 +632,7 @@ export default function App() {
                   <span className="text-[#D1D5DB]">/</span>
                   <span className="inline-flex items-center gap-1 text-[#15803D]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-                    생명 제작
+                    생명 11단원 운영
                   </span>
                 </div>
               </div>

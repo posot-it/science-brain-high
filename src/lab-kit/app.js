@@ -1,7 +1,7 @@
 // ---------------------------------------------------------
 // 단원 모듈(sims/*.js)만으로 움직이는 실험실 앱
 // 허브 카드 → 실험실 화면 → 프리셋·컨트롤·그림·지표·3줄 정리·퀴즈를 한 번에 처리합니다.
-// 물리(K-phys)가 쓰고, 생명과학 등 다른 과목도 같은 방식으로 붙일 수 있습니다.
+// 물리(K-phys)와 생명과학(K-bio)이 씁니다.
 //
 // 단원 모듈 모양:
 //   { id, defaults, animated?, meta: { tags, subtitle, presets[{label, values}], summary[3], quizzes[3], svgPreview },
@@ -15,7 +15,33 @@ const BADGE = {
   indigo: 'text-indigo-800 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800',
   teal: 'text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/80 border-teal-200 dark:border-teal-800',
   amber: 'text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/80 border-amber-200 dark:border-amber-800',
+  emerald: 'text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/80 border-emerald-200 dark:border-emerald-800',
+  sky: 'text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/80 border-sky-200 dark:border-sky-800',
   rose: 'text-pink-800 dark:text-pink-300 bg-pink-50 dark:bg-pink-950/80 border-pink-200 dark:border-pink-800',
+};
+
+// 페이지 강조색. Tailwind가 찾을 수 있게 클래스 이름을 글자 그대로 적어 둡니다.
+const ACCENTS = {
+  indigo: {
+    tabOn: 'border-indigo-700 bg-indigo-700 text-white font-semibold shadow-sm',
+    cardHover: 'hover:border-indigo-500/60',
+    titleHover: 'hover:text-indigo-700 dark:hover:text-indigo-300',
+    doneText: 'text-indigo-700 dark:text-indigo-300',
+    check: 'text-indigo-700',
+    openBtn: 'dark:bg-indigo-700 hover:bg-indigo-700 dark:hover:bg-indigo-600',
+    preset: 'bg-indigo-50/80 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900',
+    num: 'text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 border-indigo-200 dark:border-indigo-800',
+  },
+  emerald: {
+    tabOn: 'border-emerald-700 bg-emerald-700 text-white font-semibold shadow-sm',
+    cardHover: 'hover:border-emerald-500/60',
+    titleHover: 'hover:text-emerald-700 dark:hover:text-emerald-300',
+    doneText: 'text-emerald-700 dark:text-emerald-300',
+    check: 'text-emerald-700',
+    openBtn: 'dark:bg-emerald-700 hover:bg-emerald-700 dark:hover:bg-emerald-600',
+    preset: 'bg-emerald-50/80 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900',
+    num: 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950 border-emerald-200 dark:border-emerald-800',
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -26,8 +52,10 @@ const $ = (id) => document.getElementById(id);
  * @param {Array} cfg.modules     단원 모듈 목록
  * @param {object} cfg.subjects   { [subject]: { label, color: 'indigo'|'teal'|'amber'|'rose' } }
  * @param {string} cfg.storagePrefix  localStorage 키 앞부분
+ * @param {'indigo'|'emerald'} [cfg.accent]  페이지 강조색
  */
-export function startLabApp({ units, modules, subjects, storagePrefix }) {
+export function startLabApp({ units, modules, subjects, storagePrefix, accent = 'indigo' }) {
+  const A = ACCENTS[accent];
   const MOD = Object.fromEntries(modules.map((m) => [m.id, m]));
   const UNITS = units.map((u) => {
     const m = MOD[u.id];
@@ -85,7 +113,7 @@ export function startLabApp({ units, modules, subjects, storagePrefix }) {
     $('subject-filter-tabs').innerHTML = tabs.map(([k, label]) => {
       const on = state.subject === k;
       const cls = on
-        ? 'border-indigo-700 bg-indigo-700 text-white font-semibold shadow-sm'
+        ? A.tabOn
         : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-700';
       return `<button data-subject="${k}" class="px-3.5 py-1.5 rounded-xl text-xs border transition ${cls}">${label} (${counts[k] || 0})</button>`;
     }).join('');
@@ -112,7 +140,7 @@ export function startLabApp({ units, modules, subjects, storagePrefix }) {
   function readyCard(u) {
     const isDone = state.done.includes(u.id);
     return `
-      <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/60 transition-all shadow-sm">
+      <article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between ${A.cardHover} transition-all shadow-sm">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-1.5">
@@ -122,18 +150,18 @@ export function startLabApp({ units, modules, subjects, storagePrefix }) {
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${badgeClass(u.subject)}">${u.subjectLabel}</span>
           </div>
           <div onclick="openLab('${u.id}')" class="bg-slate-50/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 rounded-xl p-2.5 mb-3.5 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-800/60 transition">${u.svgPreview}</div>
-          <h2 onclick="openLab('${u.id}')" class="text-base font-bold text-slate-900 dark:text-white mb-1.5 cursor-pointer hover:text-indigo-700 dark:hover:text-indigo-300 transition">${u.title}</h2>
+          <h2 onclick="openLab('${u.id}')" class="text-base font-bold text-slate-900 dark:text-white mb-1.5 cursor-pointer ${A.titleHover} transition">${u.title}</h2>
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3.5">${u.goal}</p>
           <div class="flex flex-wrap gap-1.5 mb-4">
             ${u.tags.map((t) => `<span class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 px-2 py-0.5 rounded-md">${t}</span>`).join('')}
           </div>
         </div>
         <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium ${isDone ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-500'}">
-            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleUnitDone('${u.id}')" class="w-4 h-4 rounded border-slate-300 text-indigo-700 focus:ring-0 cursor-pointer" />
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium ${isDone ? A.doneText : 'text-slate-500'}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleUnitDone('${u.id}')" class="w-4 h-4 rounded border-slate-300 ${A.check} focus:ring-0 cursor-pointer" />
             <span>${isDone ? '이해 완료됨' : '이해 완료'}</span>
           </label>
-          <button onclick="openLab('${u.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 dark:bg-indigo-700 hover:bg-indigo-700 dark:hover:bg-indigo-600 rounded-xl transition">
+          <button onclick="openLab('${u.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 ${A.openBtn} rounded-xl transition">
             <span>실험실 열기</span><span>→</span>
           </button>
         </div>
@@ -191,11 +219,11 @@ export function startLabApp({ units, modules, subjects, storagePrefix }) {
     $('lab-done-checkbox').checked = state.done.includes(id);
 
     $('lab-presets-bar').innerHTML = u.presets.map((pr, i) => `
-      <button onclick="applySimPreset('${id}', ${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50/80 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition">⚡ ${pr.label}</button>`).join('');
+      <button onclick="applySimPreset('${id}', ${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${A.preset} transition">⚡ ${pr.label}</button>`).join('');
 
     $('lab-summary').innerHTML = u.summary.map((line, i) => `
       <li class="flex items-start gap-2.5">
-        <span class="font-mono-num text-[11px] font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 rounded px-1.5 py-0.5 mt-0.5">0${i + 1}</span>
+        <span class="font-mono-num text-[11px] font-bold border ${A.num} rounded px-1.5 py-0.5 mt-0.5">0${i + 1}</span>
         <span>${line}</span>
       </li>`).join('');
 
